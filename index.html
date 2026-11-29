@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Klaim Voucher TOEFL Test Gratis | BBC Karawang</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://drive.google.com/thumbnail?id=1W0UYM8scDseW4ua90YSV7U95l6-PnfE2&sz=w128">
+    
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #EE1C25;
+            --primary-dark: #c4121a;
+            --primary-light: #fff0f1;
+            --dark: #18181b;
+            --gray: #52525b;
+            --light-bg: #f4f4f5;
+            --white: #ffffff;
+            --green: #16a34a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--dark);
+            line-height: 1.6;
+            display: flex;
+            justify-content: center;
+        }
+
+        .mobile-container {
+            width: 100%;
+            max-width: 480px;
+            background-color: var(--white);
+            min-height: 100vh;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, #9e0b12 100%);
+            color: var(--white);
+            padding: 28px 24px 38px;
+            text-align: center;
+            border-bottom-left-radius: 28px;
+            border-bottom-right-radius: 28px;
+        }
+
+        .logo-wrapper {
+            background: var(--white);
+            display: inline-block;
+            padding: 10px 18px;
+            border-radius: 16px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .logo-img {
+            height: 48px;
+            width: auto;
+            display: block;
+            object-fit: contain;
+        }
+
+        .tagline-img {
+            max-width: 240px;
+            height: auto;
+            margin: 0 auto 14px;
+            display: block;
+            filter: brightness(0) invert(1);
+        }
+
+        .badge-promo {
+            display: inline-block;
+            background-color: #ffd700;
+            color: #18181b;
+            font-weight: 800;
+            font-size: 12px;
+            padding: 5px 14px;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+        }
+
+        .header h1 {
+            font-size: 25px;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            font-size: 13.5px;
+            opacity: 0.92;
+        }
+
+        /* Form Card */
+        .form-section {
+            padding: 0 20px;
+            margin-top: -22px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 24px 20px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+            border: 1px solid #e4e4e7;
+        }
+
+        .card-title {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card-title i {
+            color: var(--primary);
+        }
+
+        .card-subtitle {
+            font-size: 13px;
+            color: var(--gray);
+            margin-bottom: 18px;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid #d4d4d8;
+            border-radius: 12px;
+            font-size: 14px;
+            color: var(--dark);
+            background-color: #fafafa;
+            transition: all 0.2s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            background-color: var(--white);
+            box-shadow: 0 0 0 3px rgba(238, 28, 37, 0.12);
+        }
+
+        /* Mini Placement Test Box */
+        .quiz-toggle-box {
+            background-color: #f8fafc;
+            border: 1.5px dashed #cbd5e1;
+            border-radius: 14px;
+            padding: 14px;
+            margin: 18px 0;
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .quiz-header-text h3 {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .quiz-header-text p {
+            font-size: 12px;
+            color: var(--gray);
+        }
+
+        .btn-toggle-quiz {
+            background-color: var(--primary-light);
+            color: var(--primary);
+            border: none;
+            padding: 7px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .quiz-content {
+            display: none;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .quiz-content.active {
+            display: block;
+        }
+
+        .audio-inline-box {
+            background: #18181b;
+            color: white;
+            padding: 10px 12px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        .audio-inline-box p {
+            font-size: 11.5px;
+            margin-bottom: 6px;
+            color: #e4e4e7;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .audio-inline-box audio {
+            width: 100%;
+            height: 34px;
+        }
+
+        .question-item {
+            margin-bottom: 16px;
+            background: var(--white);
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #e4e4e7;
+        }
+
+        .question-text {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            padding: 6px 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .option-label:hover {
+            background-color: #f4f4f5;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background-color: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 8px;
+            box-shadow: 0 6px 16px rgba(238, 28, 37, 0.3);
+        }
+
+        .btn-submit:disabled {
+            background-color: #a1a1aa;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        /* Result Box setelah Submit */
+        .result-box {
+            display: none;
+            text-align: center;
+            padding: 10px 0;
+        }
+
+        .score-circle {
+            width: 84px;
+            height: 84px;
+            border-radius: 50%;
+            background: var(--primary-light);
+            color: var(--primary);
+            border: 3px solid var(--primary);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 14px;
+        }
+
+        .score-circle span {
+            font-size: 24px;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .score-circle small {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .btn-wa-direct {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            background-color: var(--green);
+            color: white;
+            text-decoration: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 15px;
+            margin-top: 16px;
+            box-shadow: 0 6px 16px rgba(22, 163, 74, 0.25);
+        }
+
+        /* Section Umum */
+        .section {
+            padding: 24px 20px 0;
+        }
+
+        .section-heading {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--dark);
+        }
+
+        /* Katalog PDF Card */
+        .catalog-card {
+            background: linear-gradient(135deg, #18181b 0%, #27272a 100%);
+            color: var(--white);
+            border-radius: 16px;
+            padding: 18px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .catalog-info h3 {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .catalog-info p {
+            font-size: 12px;
+            color: #d4d4d8;
+        }
+
+        .btn-catalog {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Modal PDF Viewer */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.75);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        .modal-box {
+            background: white;
+            width: 100%;
+            max-width: 460px;
+            height: 82vh;
+            border-radius: 18px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-header {
+            padding: 12px 16px;
+            background: var(--dark);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .btn-close-modal {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .modal-body {
+            flex: 1;
+            width: 100%;
+        }
+
+        .modal-body iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Benefit & Galeri */
+        .benefit-box {
+            background-color: var(--primary-light);
+            border-left: 4px solid var(--primary);
+            padding: 14px 16px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 13.5px;
+            margin-bottom: 8px;
+        }
+
+        .benefit-item:last-child { margin-bottom: 0; }
+        .benefit-item i { color: var(--primary); margin-top: 3px; }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .gallery-item {
+            border-radius: 14px;
+            overflow: hidden;
+            position: relative;
+            height: 130px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.75));
+            color: white;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 16px 10px 6px;
+        }
+
+        .location-card {
+            background: #fafafa;
+            border: 1px solid #e4e4e7;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 20px;
+        }
+
+        .location-text {
+            font-size: 13.5px;
+            color: var(--gray);
+            margin-bottom: 12px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .location-text i { color: var(--primary); font-size: 18px; margin-top: 2px; }
+
+        .btn-maps {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 11px;
+            background-color: var(--white);
+            color: var(--dark);
+            border: 1.5px solid #d4d4d8;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 700;
+        }
+
+        .footer {
+            background-color: #18181b;
+            color: var(--white);
+            text-align: center;
+            padding: 28px 20px;
+            margin-top: 24px;
+        }
+
+        .footer p { font-size: 13px; color: #a1a1aa; margin-bottom: 14px; }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 16px;
+            border-radius: 50px;
+            background-color: #27272a;
+            color: var(--white);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .copyright { font-size: 11.5px; color: #71717a; }
+    </style>
+</head>
+<body>
+
+<div class="mobile-container">
+    <!-- Header -->
+    <header class="header">
+        <div class="logo-wrapper">
+            <img src="https://drive.google.com/thumbnail?id=1xp4tsE6RhaxXFSC7XQN45_3TOdUsUe5j&sz=w400" alt="Logo BBC Karawang" class="logo-img">
+        </div>
+        <img src="https://drive.google.com/thumbnail?id=1kmZLWf5qv67eX4_5gLfbDDyFkKJiZVLH&sz=w500" alt="Make English Easy" class="tagline-img">
+        
+        <div class="badge-promo"><i class="fa-solid fa-ticket"></i> Gift Voucher Spesial</div>
+        <h1>TOEFL Test Gratis + Diskon Kursus 25%</h1>
+        <p>Khusus cabang BBC Karawang • Tanpa batas masa berlaku</p>
+    </header>
+
+    <!-- Form & Mini Test -->
+    <section class="form-section">
+        <div class="card">
+            <!-- Form State -->
+            <div id="formContainer">
+                <div class="card-title">
+                    <i class="fa-solid fa-file-signature"></i> Klaim Voucher Sekarang
+                </div>
+                <p class="card-subtitle">Isi data singkat di bawah ini untuk mengamankan jadwal tes Anda.</p>
+
+                <form id="voucherForm">
+                    <div class="form-group">
+                        <label for="nama">Nama Lengkap *</label>
+                        <input type="text" id="nama" class="form-control" placeholder="Contoh: Budi Santoso" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="whatsapp">Nomor WhatsApp Aktif *</label>
+                        <input type="tel" id="whatsapp" class="form-control" placeholder="Contoh: 081234567890" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="status">Status Saat Ini *</label>
+                        <select id="status" class="form-control" required>
+                            <option value="" disabled selected>-- Pilih Status --</option>
+                            <option value="Pelajar SMP">Pelajar SMP</option>
+                            <option value="Pelajar SMA/SMK">Pelajar SMA / SMK</option>
+                            <option value="Mahasiswa">Mahasiswa</option>
+                            <option value="Karyawan / Umum">Karyawan / Umum</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="instansi">Asal Sekolah / Kampus / Instansi *</label>
+                        <input type="text" id="instansi" class="form-control" placeholder="Contoh: SMAN 1 Karawang / Unsika" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="jadwal">Preferensi Hari Tes *</label>
+                        <select id="jadwal" class="form-control" required>
+                            <option value="" disabled selected>-- Pilih Jadwal Tes --</option>
+                            <option value="Weekday (Senin - Jumat)">Weekday (Senin - Jumat)</option>
+                            <option value="Weekend (Sabtu - Minggu)">Weekend (Sabtu - Minggu)</option>
+                        </select>
+                    </div>
+
+                    <!-- Mini Placement Test Section -->
+                    <div class="quiz-toggle-box">
+                        <div class="quiz-header" onclick="toggleQuiz()">
+                            <div class="quiz-header-text">
+                                <h3><i class="fa-solid fa-headphones" style="color: var(--primary);"></i> Mini Placement Test (Opsional)</h3>
+                                <p>Uji 5 soal singkat & lihat skor instanmu!</p>
+                            </div>
+                            <button type="button" class="btn-toggle-quiz" id="toggleQuizBtn">Buka Soal</button>
+                        </div>
+
+                        <div class="quiz-content" id="quizContent">
+                            <!-- Soal 1 (Listening Terpisah) -->
+                            <div class="question-item">
+                                <div class="audio-inline-box">
+                                    <p><i class="fa-solid fa-volume-high"></i> Putar Audio Soal No. 1:</p>
+                                    <audio controls preload="metadata">
+                                        <source src="audio1.mp3" type="audio/mpeg">
+                                        <source src="https://docs.google.com/uc?export=download&id=1U6b27BVyNz7iSMEA9NdHdM9h8hDo3C5q" type="audio/mpeg">
+                                        Browser Anda tidak mendukung pemutar audio.
+                                    </audio>
+                                </div>
+                                <div class="question-text">1. [Listening] What time does the library close on Friday?</div>
+                                <label class="option-label"><input type="radio" name="q1" value="A"> A. At 8:00 PM</label>
+                                <label class="option-label"><input type="radio" name="q1" value="B"> B. At 6:00 PM</label>
+                                <label class="option-label"><input type="radio" name="q1" value="C"> C. At 2:00 PM</label>
+                            </div>
+
+                            <!-- Soal 2 (Listening Terpisah) -->
+                            <div class="question-item">
+                                <div class="audio-inline-box">
+                                    <p><i class="fa-solid fa-volume-high"></i> Putar Audio Soal No. 2:</p>
+                                    <audio controls preload="metadata">
+                                        <source src="audio2.mp3" type="audio/mpeg">
+                                        <source src="https://docs.google.com/uc?export=download&id=1K2s4dLK8SmxRBsh0xxirQTEoPlSOpQSx" type="audio/mpeg">
+                                        Browser Anda tidak mendukung pemutar audio.
+                                    </audio>
+                                </div>
+                                <div class="question-text">2. [Listening] What will the woman probably do next?</div>
+                                <label class="option-label"><input type="radio" name="q2" value="A"> A. Give the presentation</label>
+                                <label class="option-label"><input type="radio" name="q2" value="B"> B. Go to the library</label>
+                                <label class="option-label"><input type="radio" name="q2" value="C"> C. Print some materials</label>
+                            </div>
+
+                            <!-- Soal 3 (Structure) -->
+                            <div class="question-item">
+                                <div class="question-text">3. [Structure] Neither the students nor the teacher _____ ready for the sudden drill yesterday.</div>
+                                <label class="option-label"><input type="radio" name="q3" value="A"> A. was</label>
+                                <label class="option-label"><input type="radio" name="q3" value="B"> B. were</label>
+                                <label class="option-label"><input type="radio" name="q3" value="C"> C. are</label>
+                            </div>
+
+                            <!-- Soal 4 (Structure) -->
+                            <div class="question-item">
+                                <div class="question-text">4. [Structure] By the time we arrive at the station, the train _____.</div>
+                                <label class="option-label"><input type="radio" name="q4" value="A"> A. leaves</label>
+                                <label class="option-label"><input type="radio" name="q4" value="B"> B. will have left</label>
+                                <label class="option-label"><input type="radio" name="q4" value="C"> C. is leaving</label>
+                            </div>
+
+                            <!-- Soal 5 (Structure) -->
+                            <div class="question-item" style="margin-bottom: 0;">
+                                <div class="question-text">5. [Structure] She speaks English _____ than anyone else in her class.</div>
+                                <label class="option-label"><input type="radio" name="q5" value="A"> A. more fluent</label>
+                                <label class="option-label"><input type="radio" name="q5" value="B"> B. most fluently</label>
+                                <label class="option-label"><input type="radio" name="q5" value="C"> C. more fluently</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="submitBtn" class="btn-submit">
+                        <span id="btnText">Klaim Voucher Sekarang</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Result State -->
+            <div id="resultContainer" class="result-box">
+                <div class="card-title" style="justify-content: center; font-size: 19px;">
+                    <i class="fa-solid fa-circle-check" style="color: var(--green);"></i> Data Berhasil Tersimpan!
+                </div>
+                <p class="card-subtitle" id="resultGreeting">Terima kasih telah mendaftar.</p>
+
+                <div id="scoreDisplayArea" style="display: none;">
+                    <div class="score-circle">
+                        <span id="scoreValue">0</span>
+                        <small>Skor Mini</small>
+                    </div>
+                    <p id="scoreFeedback" style="font-size: 13px; color: var(--dark); font-weight: 600;"></p>
+                </div>
+
+                <a href="#" id="waDirectLink" class="btn-wa-direct">
+                    <i class="fa-brands fa-whatsapp" style="font-size: 20px;"></i>
+                    Lanjut Konfirmasi Jadwal di WA
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Katalog Program Section -->
+    <section class="section">
+        <div class="catalog-card">
+            <div class="catalog-info">
+                <h3><i class="fa-solid fa-book-open" style="color: #ffd700;"></i> Katalog Program BBC</h3>
+                <p>Cek daftar kelas & rincian promo diskon 25% di sini.</p>
+            </div>
+            <button type="button" class="btn-catalog" onclick="openCatalog()">
+                <i class="fa-solid fa-eye"></i> Lihat PDF
+            </button>
+        </div>
+
+        <!-- Benefit Voucher -->
+        <h2 class="section-heading">Keuntungan Pemegang Voucher</h2>
+        <div class="benefit-box">
+            <div class="benefit-item">
+                <i class="fa-solid fa-circle-check"></i>
+                <span><strong>Gratis 1x TOEFL Prediction Test</strong> lengkap dengan skor & evaluasi kemampuan.</span>
+            </div>
+            <div class="benefit-item">
+                <i class="fa-solid fa-circle-check"></i>
+                <span><strong>Potongan Biaya Kursus 25%</strong> untuk semua peserta yang mendaftar program belajar di BBC Karawang.</span>
+            </div>
+            <div class="benefit-item">
+                <i class="fa-solid fa-circle-check"></i>
+                <span><strong>Fleksibel:</strong> Voucher tidak memiliki batas masa berlaku (bawa fisik voucher saat hadir).</span>
+            </div>
+        </div>
+
+        <!-- Galeri Cabang -->
+        <h2 class="section-heading">Suasana BBC Karawang</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://drive.google.com/thumbnail?id=1HfQ3hSA3UkPIkY7M851BFXfzKK1bIaXh&sz=w600" alt="Gedung BBC Karawang">
+                <div class="gallery-caption">Gedung BBC Karawang</div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://drive.google.com/thumbnail?id=1U8HVBVJ7c1LGmD3opKfEyGIiWiV6mm5F&sz=w600" alt="Front Office BBC Karawang">
+                <div class="gallery-caption">Front Office & Layanan</div>
+            </div>
+        </div>
+
+        <!-- Lokasi Google Maps -->
+        <h2 class="section-heading">Lokasi Pelaksanaan Tes</h2>
+        <div class="location-card">
+            <div class="location-text">
+                <i class="fa-solid fa-location-dot"></i>
+                <div>
+                    <strong>BBC English Training Specialist</strong><br>
+                    Jl. Kertabumi No. 1&2, Karawang Barat, Kabupaten Karawang
+                </div>
+            </div>
+            <a href="https://maps.app.goo.gl/LwcN8vXd7CNhbKoH8" target="_blank" class="btn-maps">
+                <i class="fa-solid fa-map-location-dot" style="color: #EE1C25;"></i> Buka Petunjuk Arah (Google Maps)
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Ikuti informasi promo & tips belajar bahasa Inggris kami:</p>
+        <div class="social-links">
+            <a href="https://www.instagram.com/bbc__karawang/" target="_blank" class="social-btn">
+                <i class="fa-brands fa-instagram"></i> @bbc__karawang
+            </a>
+            <a href="https://www.tiktok.com/@bbc_karawang" target="_blank" class="social-btn">
+                <i class="fa-brands fa-tiktok"></i> @bbc_karawang
+            </a>
+        </div>
+        <div class="copyright">
+            &copy; 2026 BBC Karawang — Build Better Communication
+        </div>
+    </footer>
+</div>
+
+<!-- Modal Preview PDF Katalog -->
+<div class="modal-overlay" id="catalogModal">
+    <div class="modal-box">
+        <div class="modal-header">
+            <span>Katalog Program BBC Karawang</span>
+            <button type="button" class="btn-close-modal" onclick="closeCatalog()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <iframe src="https://drive.google.com/file/d/1oAyEDU9va8uD4G7iE1yztyhYitbScEVb/preview" allow="autoplay"></iframe>
+        </div>
+    </div>
+</div>
+
+<script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyXbwkrRZ1NJ9uIhAti37zetIyHGCqriHgdNz3u74cR7Gl8Hx5Hiu3BrazAiNNLnnzH/exec";
+    const ADMIN_WA = "628176669596";
+
+    const ANSWER_KEY = {
+        q1: "B",
+        q2: "C",
+        q3: "A",
+        q4: "B",
+        q5: "C"
+    };
+
+    function toggleQuiz() {
+        const content = document.getElementById("quizContent");
+        const btn = document.getElementById("toggleQuizBtn");
+        content.classList.toggle("active");
+        btn.textContent = content.classList.contains("active") ? "Tutup Soal" : "Buka Soal";
+    }
+
+    function openCatalog() {
+        document.getElementById("catalogModal").style.display = "flex";
+    }
+
+    function closeCatalog() {
+        document.getElementById("catalogModal").style.display = "none";
+    }
+
+    document.getElementById("voucherForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        const submitBtn = document.getElementById("submitBtn");
+        const btnText = document.getElementById("btnText");
+
+        const nama = document.getElementById("nama").value.trim();
+        const whatsapp = document.getElementById("whatsapp").value.trim();
+        const status = document.getElementById("status").value;
+        const instansi = document.getElementById("instansi").value.trim();
+        const jadwal = document.getElementById("jadwal").value;
+
+        let score = 0;
+        let answeredCount = 0;
+
+        for (let q in ANSWER_KEY) {
+            const selected = document.querySelector(`input[name="${q}"]:checked`);
+            if (selected) {
+                answeredCount++;
+                if (selected.value === ANSWER_KEY[q]) {
+                    score += 20;
+                }
+            }
+        }
+
+        const skorText = answeredCount > 0 ? `${score}/100 (${answeredCount} soal dijawab)` : "Tidak dikerjakan";
+
+        submitBtn.disabled = true;
+        btnText.textContent = "Memproses Data...";
+
+        const formData = {
+            nama: nama,
+            whatsapp: whatsapp,
+            status: status,
+            instansi: instansi,
+            jadwal: jadwal,
+            skor: skorText
+        };
+
+        const pesanWA = `Halo Admin BBC Karawang, saya ingin mengklaim *Voucher TOEFL Test Gratis*:%0A%0A` +
+                        `• *Nama:* ${encodeURIComponent(nama)}%0A` +
+                        `• *No. WA:* ${encodeURIComponent(whatsapp)}%0A` +
+                        `• *Status:* ${encodeURIComponent(status)}%0A` +
+                        `• *Asal Sekolah/Instansi:* ${encodeURIComponent(instansi)}%0A` +
+                        `• *Pilihan Jadwal:* ${encodeURIComponent(jadwal)}%0A` +
+                        `• *Skor Mini Test:* ${encodeURIComponent(skorText)}%0A%0A` +
+                        `Mohon info jadwal tes yang tersedia. Terima kasih!`;
+
+        const waUrl = `https://wa.me/${ADMIN_WA}?text=${pesanWA}`;
+
+        fetch(SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(formData)
+        })
+        .then(() => {
+            showResultScreen(nama, answeredCount, score, waUrl);
+        })
+        .catch(() => {
+            showResultScreen(nama, answeredCount, score, waUrl);
+        });
+    });
+
+    function showResultScreen(nama, answeredCount, score, waUrl) {
+        document.getElementById("formContainer").style.display = "none";
+        document.getElementById("resultContainer").style.display = "block";
+        document.getElementById("resultGreeting").textContent = `Halo ${nama}, voucher Anda siap diklaim!`;
+        document.getElementById("waDirectLink").href = waUrl;
+
+        if (answeredCount > 0) {
+            document.getElementById("scoreDisplayArea").style.display = "block";
+            document.getElementById("scoreValue").textContent = score;
+            
+            let feedback = "";
+            if (score >= 80) {
+                feedback = "Luar biasa! Pemahaman dasar bahasa Inggrismu sudah sangat baik.";
+            } else if (score >= 40) {
+                feedback = "Cukup baik! Yuk maksimalkan potensimu lewat TOEFL Test resmi di BBC.";
+            } else {
+                feedback = "Awal yang bagus! Tim pengajar BBC siap membantumu meningkatkan skor.";
+            }
+            document.getElementById("scoreFeedback").textContent = feedback;
+        }
+    }
+</script>
+
+</body>
+</html>

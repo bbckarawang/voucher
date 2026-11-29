@@ -49,6 +49,7 @@
             min-height: 100vh;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
             overflow-x: hidden;
+            position: relative;
         }
 
         /* Header */
@@ -124,6 +125,8 @@
             padding: 24px 20px;
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
             border: 1px solid #e4e4e7;
+            position: relative;
+            overflow: hidden;
         }
 
         .card-title {
@@ -223,6 +226,7 @@
 
         .quiz-content.active {
             display: block;
+            animation: fadeInDown 0.3s ease;
         }
 
         .audio-inline-box {
@@ -277,6 +281,7 @@
             background-color: #f4f4f5;
         }
 
+        /* Tombol Submit & Animasi */
         .btn-submit {
             width: 100%;
             background-color: var(--primary);
@@ -293,24 +298,89 @@
             gap: 10px;
             margin-top: 8px;
             box-shadow: 0 6px 16px rgba(238, 28, 37, 0.3);
+            transition: all 0.25s ease;
+            position: relative;
+            overflow: hidden;
         }
 
-        .btn-submit:disabled {
-            background-color: #a1a1aa;
-            cursor: not-allowed;
-            box-shadow: none;
+        .btn-submit:hover:not(:disabled) {
+            background-color: var(--primary-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px rgba(238, 28, 37, 0.4);
+        }
+
+        .btn-submit:active:not(:disabled) {
+            transform: scale(0.97);
+        }
+
+        .btn-submit.loading {
+            background-color: var(--primary-dark);
+            cursor: wait;
+            animation: pulseBtn 1.4s infinite ease-in-out;
+        }
+
+        /* Overlay Loading di dalam Card */
+        .loading-overlay {
+            display: none;
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(4px);
+            z-index: 20;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .loading-overlay.active {
+            display: flex;
+        }
+
+        .spinner-ring {
+            width: 52px;
+            height: 52px;
+            border: 4px solid var(--primary-light);
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 0.85s linear infinite;
+            margin-bottom: 14px;
+        }
+
+        .loading-text {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 4px;
+        }
+
+        .loading-subtext {
+            font-size: 12.5px;
+            color: var(--gray);
         }
 
         /* Result Box setelah Submit */
         .result-box {
             display: none;
             text-align: center;
-            padding: 10px 0;
+            padding: 12px 0;
+        }
+
+        .result-box.active {
+            display: block;
+            animation: popIn 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .success-icon-anim {
+            display: inline-block;
+            animation: bounceIn 0.6s ease;
         }
 
         .score-circle {
-            width: 84px;
-            height: 84px;
+            width: 88px;
+            height: 88px;
             border-radius: 50%;
             background: var(--primary-light);
             color: var(--primary);
@@ -320,10 +390,11 @@
             align-items: center;
             justify-content: center;
             margin: 0 auto 14px;
+            animation: popIn 0.55s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
 
         .score-circle span {
-            font-size: 24px;
+            font-size: 26px;
             font-weight: 800;
             line-height: 1;
         }
@@ -349,6 +420,45 @@
             font-size: 15px;
             margin-top: 16px;
             box-shadow: 0 6px 16px rgba(22, 163, 74, 0.25);
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .btn-wa-direct:hover {
+            background-color: #15803d;
+            transform: translateY(-1px);
+        }
+
+        /* Keyframes Animasi */
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes pulseBtn {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.82; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.88); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.15); }
+            70% { transform: scale(0.95); }
+            100% { transform: scale(1); opacity: 1; }
         }
 
         /* Section Umum */
@@ -423,6 +533,7 @@
             overflow: hidden;
             display: flex;
             flex-direction: column;
+            animation: popIn 0.3s ease;
         }
 
         .modal-header {
@@ -590,6 +701,13 @@
     <!-- Form & Mini Test -->
     <section class="form-section">
         <div class="card">
+            <!-- Animasi Loading Overlay -->
+            <div class="loading-overlay" id="loadingOverlay">
+                <div class="spinner-ring"></div>
+                <div class="loading-text">Memproses Klaim Voucher...</div>
+                <div class="loading-subtext">Menyimpan data & menghitung skor Anda</div>
+            </div>
+
             <!-- Form State -->
             <div id="formContainer">
                 <div class="card-title">
@@ -704,7 +822,7 @@
 
                     <button type="submit" id="submitBtn" class="btn-submit">
                         <span id="btnText">Klaim Voucher Sekarang</span>
-                        <i class="fa-solid fa-arrow-right"></i>
+                        <i id="btnIcon" class="fa-solid fa-arrow-right"></i>
                     </button>
                 </form>
             </div>
@@ -712,7 +830,7 @@
             <!-- Result State -->
             <div id="resultContainer" class="result-box">
                 <div class="card-title" style="justify-content: center; font-size: 19px;">
-                    <i class="fa-solid fa-circle-check" style="color: var(--green);"></i> Data Berhasil Tersimpan!
+                    <i class="fa-solid fa-circle-check success-icon-anim" style="color: var(--green); font-size: 24px;"></i> Data Berhasil Tersimpan!
                 </div>
                 <p class="card-subtitle" id="resultGreeting">Terima kasih telah mendaftar.</p>
 
@@ -852,6 +970,8 @@
 
         const submitBtn = document.getElementById("submitBtn");
         const btnText = document.getElementById("btnText");
+        const btnIcon = document.getElementById("btnIcon");
+        const loadingOverlay = document.getElementById("loadingOverlay");
 
         const nama = document.getElementById("nama").value.trim();
         const whatsapp = document.getElementById("whatsapp").value.trim();
@@ -874,8 +994,12 @@
 
         const skorText = answeredCount > 0 ? `${score}/100 (${answeredCount} soal dijawab)` : "Tidak dikerjakan";
 
+        // Aktifkan animasi loading pada tombol & overlay kartu
         submitBtn.disabled = true;
-        btnText.textContent = "Memproses Data...";
+        submitBtn.classList.add("loading");
+        btnText.textContent = "Menyimpan...";
+        btnIcon.className = "fa-solid fa-circle-notch fa-spin";
+        loadingOverlay.classList.add("active");
 
         const formData = {
             nama: nama,
@@ -897,23 +1021,31 @@
 
         const waUrl = `https://wa.me/${ADMIN_WA}?text=${pesanWA}`;
 
-        fetch(SCRIPT_URL, {
+        // Jeda minimal 800ms agar animasi loading terlihat mulus dan meyakinkan pengguna
+        const minDelay = new Promise(resolve => setTimeout(resolve, 800));
+        const sendRequest = fetch(SCRIPT_URL, {
             method: "POST",
             mode: "no-cors",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(formData)
-        })
-        .then(() => {
-            showResultScreen(nama, answeredCount, score, waUrl);
-        })
-        .catch(() => {
-            showResultScreen(nama, answeredCount, score, waUrl);
         });
+
+        Promise.all([sendRequest, minDelay])
+            .then(() => {
+                loadingOverlay.classList.remove("active");
+                showResultScreen(nama, answeredCount, score, waUrl);
+            })
+            .catch(() => {
+                loadingOverlay.classList.remove("active");
+                showResultScreen(nama, answeredCount, score, waUrl);
+            });
     });
 
     function showResultScreen(nama, answeredCount, score, waUrl) {
         document.getElementById("formContainer").style.display = "none";
-        document.getElementById("resultContainer").style.display = "block";
+        const resultContainer = document.getElementById("resultContainer");
+        resultContainer.classList.add("active");
+        
         document.getElementById("resultGreeting").textContent = `Halo ${nama}, voucher Anda siap diklaim!`;
         document.getElementById("waDirectLink").href = waUrl;
 
